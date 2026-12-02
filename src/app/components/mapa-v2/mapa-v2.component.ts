@@ -29,9 +29,8 @@ export class MapaV2Component implements OnInit {
     this.publico = this.route.snapshot.data?.publico === true;
     const modo = this.publico ? 'publico' : 'admin';
 
-    // Servido como asset dentro del build de Angular (ver mapa-v2/vite.config.js).
-    // El path /assets/... no es una ruta de Angular, así que no hay colisión.
-    let url = `${URL_SERVICIOS}/assets/mapa-v2/?modo=${modo}`;
+    // El archivo explícito evita que el service worker sirva el index del panel dentro del iframe.
+    let url = `${URL_SERVICIOS}/assets/mapa-v2/index.html?modo=${modo}`;
     const token = this._usuarioService.token;
     if (!this.publico && token) {
       url += `&token=${encodeURIComponent(token)}`;
